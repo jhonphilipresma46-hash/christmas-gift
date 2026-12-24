@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Christmas Gift for Fiona 💙</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+    --blue: #a9d9f5;
+    --light: #eff9ff;
+    --dark: #508fb8;
+    --text: #58778e;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: #f7fcff;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+section {
+    padding: 85px 20px;
+    position: relative;
+}
+
+.container {
+    max-width: 760px;
+    margin: auto;
+    text-align: center;
+}
+
+h1, h2, h3 { color: #508fb8; }
+
+h2 {
+    font-size: clamp(27px, 6vw, 38px);
+    margin-bottom: 16px;
+}
+
+p { line-height: 1.9; }
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #77afd2;
+    margin-bottom: 15px;
+}
+
+.btn {
+    display: inline-block;
+    border: none;
+    background: #78bce5;
+    color: white;
+    padding: 15px 27px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 7px 20px #8ec8e955;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #579ecb;
+    transform: translateY(-3px);
+}
+
+.hero {
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(150deg, #d5efff, #ffffff, #dff3ff);
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 620px;
+    padding: 30px 15px;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: clamp(37px, 8vw, 62px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 15px;
+    margin-bottom: 27px;
+}
+
+.hero-decoration {
+    font-size: 65px;
+    margin-bottom: 20px;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-13px); }
+}
+
+/* Falling snowflakes */
+.snow {
+    position: fixed;
+    top: -20px;
+    color: #8bc9ed;
+    opacity: .7;
+    pointer-events: none;
+    z-index: 10;
+    animation: snowfall linear forwards;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Hero photo */
+.photo-container {
+    margin: 25px auto;
+    max-width: 250px;
+    padding: 10px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #8ec8e955;
+}
+
+.fiona-photo {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+/* Gift section */
+.gift-section { background: white; }
+
+.gift-box {
+    font-size: 85px;
+    margin: 25px 0;
+    cursor: pointer;
+    display: inline-block;
+    transition: .3s;
+    animation: float 3s infinite;
+}
+
+.gift-box:hover { transform: scale(1.12); }
+
+.gift-message {
+    display: none;
+    background: #eff8ff;
+    padding: 25px;
+    border-radius: 20px;
+    margin: 20px auto;
+    max-width: 480px;
+    line-height: 2;
+    animation: appear .7s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Letter */
+.letter-section { background: #eaf6ff; }
+
+.letter-card {
+    max-width: 590px;
+    background: white;
+    border-radius: 23px;
+    padding: 35px 28px;
+    margin: 30px auto 0;
+    text-align: left;
+    box-shadow: 0 10px 30px #88bddd25;
+}
+
+.letter-card h3 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.letter-card p {
+    font-size: 14px;
+    line-height: 2.1;
+    white-space: pre-line;
+}
+
+.signature {
+    text-align: right;
+    color: #579ecb;
+    font-weight: 700;
+    margin-top: 25px;
+}
+
+/* Photo gallery */
+.gallery-section { background: #f0f9ff; }
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 650px;
+    margin: 35px auto 0;
+}
+
+.photo-card {
+    background: white;
+    padding: 12px 12px 18px;
+    border-radius: 12px;
+    box-shadow: 0 8px 22px #8ec8e933;
+    transition: .3s;
+}
+
+.photo-card:hover {
+    transform: translateY(-5px) rotate(-1deg);
+}
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.photo-card p {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #6098ba;
+}
+
+
+/* Music */
+.music-section { background: white; }
+
+.song {
+    max-width: 500px;
+    margin: 15px auto;
+    padding: 17px;
+    background: #eff8ff;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+}
+
+.song-icon {
+    background: #d5efff;
+    height: 48px;
+    width: 48px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.song-info { flex: 1; }
+
+.song-info h3 { font-size: 14px; }
+
+.song-info p {
+    font-size: 12px;
+    color: #91aebe;
+}
+
+.song a {
+    color: #508fb8;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Final message */
+.final-section {
+    background: linear-gradient(150deg, #d8efff, #f8fcff);
+}
+
+.final-card {
+    background: white;
+    border-radius: 25px;
+    padding: 45px 25px;
+    box-shadow: 0 10px 30px #8ec8e933;
+}
+
+.final-card .heart {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+footer {
+    padding: 25px 15px;
+    background: white;
+    text-align: center;
+    color: #9bb4c5;
+    font-size: 12px;
+}
+
+/* Scroll reveal animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    section { padding: 70px 18px; }
+    .letter-card { padding: 28px 21px; }
+}
+
+@media (max-width: 500px) {
+    .photo-gallery { gap: 12px; }
+    .photo-card { padding: 8px 8px 13px; }
+    .photo-card img { height: 170px; }
+    .song { gap: 10px; padding: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-decoration">🎄</div>
+        <p class="eyebrow">A little Christmas surprise</p>
+        <h1>Merry Christmas,<br>Miss Pretty Fionaa! 💙</h1>
+
+        <p>
+            I made something special for you this Christmas.
+            It's just a little gift, but I hope it makes
+            you smile.
+        </p>
+
+
+        <button class="btn" onclick="openGift()">
+            Open your surprise 🎁
+        </button>
+    </div>
+</section>
+
+<!-- GIFT -->
+<section class="gift-section" id="gift">
+    <div class="container reveal">
+        <p class="eyebrow">Something special awaits</p>
+        <h2>A Little Gift for You 🎁</h2>
+
+        <p>
+            Before anything else, there's a little surprise
+            waiting for you.
+        </p>
+
+        <div class="gift-box" onclick="revealGift()">🎁</div>
+
+        <p style="font-size:12px;color:#8ba9bd;">
+            Tap the gift box!
+        </p>
+
+        <div class="gift-message" id="giftMessage">
+            <h3>A little reminder 💌</h3>
+            <p>
+                You are appreciated more than you know.
+                I hope this little surprise makes your
+                Christmas a little brighter. ♡
+            </p>
+            <br>
+            <button class="btn" onclick="goToLetter()">
+                There's a letter for you 💙
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- LETTER -->
+<section class="letter-section" id="letter">
+    <div class="container reveal">
+        <p class="eyebrow">A message from me</p>
+        <h2>A Christmas Letter Just for You 💌</h2>
+
+        <p>Something I wanted to tell you this Christmas.</p>
+
+        <div class="letter-card">
+            <h3>Dear Miss Pretty Fionaa,</h3>
+
+            <p>Merry Christmas!! ❤️
+
+I just want to say thank you for being someone who makes my ordinary days a little more special. Honestly, I'm really happy that I got the chance to know you and become part of your days, even through our simple conversations and random talks.
+
+I know that there are still a lot of things we don't know about each other, but I'm glad that I get to know you little by little. I appreciate every conversation and every little moment we get to share. You may not realize it, but you've made some of my ordinary days a little better just by being yourself.
+
+I hope this Christmas brings you happiness, peace, and countless reasons to smile. Always take care of yourself, get enough rest, and don't forget to give yourself time to relax whenever things get tiring. You deserve all the good things and happy moments life has to offer.
+
+And one more thing, I hope this little gift reminds you that your presence is appreciated. I may not always know the right words to say, but I'm genuinely grateful that our paths crossed.
+
+No need to say anything special. I just hope you enjoy this little surprise that I made especially for you. ♡</p>
+
+            <div class="signature">
+                Merry Christmas once again! 💙
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FIVE-PHOTO GALLERY -->
+<section class="gallery-section" id="memories">
+    <div class="container reveal">
+        <p class="eyebrow">A little collection of moments</p>
+        <h2>Little Moments of You ♡</h2>
+        <p>A few pictures to make this little gift even more special.</p>
+
+        <div class="photo-gallery">
+            <div class="photo-card">
+                <img src="fiona1.jpg" alt="Two drinks on a table">
+                <p>A little coffee moment ♡</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="fiona5.jpg" alt="A shopping moment">
+                <p>A simple moment together ♡</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="fiona3.jpg" alt="A selfie together">
+                <p>A memory worth keeping 💙</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="fiona4.jpg" alt="Another selfie together">
+                <p>Another lovely moment ♡</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- MUSIC -->
+<section class="music-section" id="music">
+    <div class="container reveal">
+        <p class="eyebrow">A little music corner</p>
+        <h2>Songs for You 🎧</h2>
+
+        <p>Here's a little playlist I'd love to share with you.</p>
+
+        <!-- Replace the titles and links with your chosen songs -->
+        <div class="song">
+            <div class="song-icon">🎵</div>
+            <div class="song-info">
+                <h3>Paraluman</h3>
+                <p>Adie</p>
+            </div>
+            <a href="https://open.spotify.com/track/2jbf9EytR7fzpSrPWAYCf9?si=5QZHml-3T1yKIH5WAD6b8Q&utm_source=copy-link&sci=spotify%3Acard-config%3A48jwfiqpEerssyKaFkfJqm"
+               target="_blank" rel="noopener noreferrer">LISTEN ↗</a>
+        </div>
+
+        <div class="song">
+            <div class="song-icon">🎶</div>
+            <div class="song-info">
+                <h3>Song Title 2</h3>
+                <p>Artist Name</p>
+            </div>
+            <a href="https://open.spotify.com/"
+               target="_blank" rel="noopener noreferrer">LISTEN ↗</a>
+        </div>
+
+        <div class="song">
+            <div class="song-icon">🎧</div>
+            <div class="song-info">
+                <h3>Song Title 3</h3>
+                <p>Artist Name</p>
+            </div>
+            <a href="https://open.spotify.com/"
+               target="_blank" rel="noopener noreferrer">LISTEN ↗</a>
+        </div>
+    </div>
+</section>
+
+<!-- FINAL MESSAGE -->
+<section class="final-section" id="final">
+    <div class="container reveal">
+        <div class="final-card">
+            <div class="heart">💙</div>
+            <p class="eyebrow">One last thing</p>
+            <h2>Thank You, Miss Pretty!</h2>
+
+            <p>
+                Out of all the little surprises this Christmas,
+                I hope this one makes you smile.
+
+                <br><br>
+
+                I'm really glad our paths crossed.
+                Here's to more conversations, new memories,
+                and more moments of getting to know each other.
+
+                <br><br>
+
+                Enjoy your Christmas and always take care!
+
+                <br><br>
+
+                <strong>Merry Christmas, Fiona!! 🎄💙</strong>
+            </p>
+
+            <br>
+            <button class="btn" onclick="goHome()">
+                Back to the beginning ↑
+            </button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    Made with care and a little Christmas magic ♡
+    <br><br>
+    A Christmas gift for Miss Pretty Fionaa.
+</footer>
+
+<script>
+// Create falling snowflakes
+function createSnow() {
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.textContent = Math.random() > 0.5 ? "❄" : "✧";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+        snow.remove();
+    }, 10000);
+}
+
+setInterval(createSnow, 450);
+
+// Open gift section
+function openGift() {
+    document.getElementById("gift").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// Reveal present
+function revealGift() {
+    const message = document.getElementById("giftMessage");
+    message.style.display = "block";
+    document.querySelector(".gift-box").textContent = "💝";
+}
+
+// Go to letter
+function goToLetter() {
+    document.getElementById("letter").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// Back to home
+function goHome() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// Scroll reveal animation
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(el => {
+    observer.observe(el);
+});
+</script>
+
+</body>
+</html>
